@@ -1,0 +1,28 @@
+.navbarsty {
+  backdrop-filter: blur(17px) brightness(111%);
+  -webkit-backdrop-filter: blur(17px) brightness(111%);
+}
+
+.pSubHead {
+  text-shadow: 2px -2px 2px var(--bs-emphasis-color);
+}
+
+.blurbtn {
+  backdrop-filter: blur(3px) brightness(139%);
+  -webkit-backdrop-filter: blur(3px) brightness(139%);
+}
+
+#contactus {
+  scroll-margin-top: 100px;
+}
+
+#about {
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 768px) {
+  .colhidden {
+    display: none;
+  }
+}
+
