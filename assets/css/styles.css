@@ -1,28 +1,606 @@
-.navbarsty {
-  backdrop-filter: blur(17px) brightness(111%);
-  -webkit-backdrop-filter: blur(17px) brightness(111%);
+/* ==========================================================================
+   GFOOD'S — site styles
+   Design system: warm "kitchen" palette (drawn from the food photography),
+   a serif display face for headings, a highly legible face for body text,
+   and consistent, calm radii. Loaded after Bootstrap so it wins the cascade.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand / food palette */
+  --gf-paprika:        #B24A1C;
+  --gf-paprika-deep:   #963814;
+  --gf-paprika-soft:   #F6E4DA;
+  --gf-olive:          #B8A930;
+  --gf-olive-deep:     #8E8020;
+  --gf-ink:            #221C17;
+  --gf-ink-2:          #5A4E43;
+  --gf-ink-3:          #8A7E72;
+  --gf-cream:          #FBF7F0;
+  --gf-cream-2:        #F4ECDD;
+  --gf-cream-3:        #EFE5D4;
+  --gf-line:           #E6DBC8;
+  --gf-espresso:       #201913;
+  --gf-espresso-2:     #2C241C;
+
+  /* Typography */
+  --gf-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --gf-body: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Shape */
+  --gf-r-sm: 8px;
+  --gf-r:    14px;
+  --gf-r-lg: 20px;
+  --gf-r-xl: 28px;
+  --gf-pill: 999px;
+
+  /* Depth — warm tinted, never generic grey */
+  --gf-shadow-sm: 0 1px 2px rgba(34, 28, 23, .06), 0 1px 3px rgba(34, 28, 23, .05);
+  --gf-shadow:    0 4px 14px rgba(34, 28, 23, .08), 0 2px 6px rgba(34, 28, 23, .05);
+  --gf-shadow-lg: 0 18px 40px -12px rgba(34, 28, 23, .22), 0 8px 18px -10px rgba(34, 28, 23, .12);
+
+  /* Override the Bootswatch "sketchy" base */
+  --bs-font-sans-serif: var(--gf-body);
+  --bs-body-font-family: var(--gf-body);
+  --bs-body-font-weight: 400;
+  --bs-body-color: var(--gf-ink);
+  --bs-body-bg: var(--gf-cream);
+  --bs-emphasis-color: var(--gf-ink);
+  --bs-secondary-color: rgba(90, 78, 67, .78);
+  --bs-secondary-bg: var(--gf-cream-2);
+  --bs-tertiary-color: rgba(90, 78, 67, .55);
+  --bs-tertiary-bg: var(--gf-cream-3);
+  --bs-primary: var(--gf-paprika);
+  --bs-primary-rgb: 178, 74, 28;
+  --bs-link-color: var(--gf-paprika);
+  --bs-link-hover-color: var(--gf-paprika-deep);
+  --bs-border-width: 1px;
+  --bs-border-color: var(--gf-line);
+  --bs-border-radius: var(--gf-r);
+  --bs-border-radius-sm: var(--gf-r-sm);
+  --bs-border-radius-lg: var(--gf-r-lg);
+  --bs-border-radius-xl: var(--gf-r-xl);
+  --bs-box-shadow: var(--gf-shadow);
+  --bs-box-shadow-sm: var(--gf-shadow-sm);
+  --bs-box-shadow-lg: var(--gf-shadow-lg);
 }
 
-.pSubHead {
-  text-shadow: 2px -2px 2px var(--bs-emphasis-color);
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--gf-body);
+  color: var(--gf-ink);
+  background-color: var(--gf-cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.blurbtn {
-  backdrop-filter: blur(3px) brightness(139%);
-  -webkit-backdrop-filter: blur(3px) brightness(139%);
+/* The sketchy theme forces its decorative faces onto these elements */
+.navbar-brand,
+.toast-header,
+b, strong,
+button, input, optgroup, select, textarea {
+  font-family: var(--gf-body);
 }
 
-#contactus {
-  scroll-margin-top: 100px;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--gf-display);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--gf-ink);
 }
 
-#about {
-  scroll-margin-top: 100px;
+a { color: var(--gf-paprika); }
+
+::selection { background: var(--gf-paprika-soft); color: var(--gf-ink); }
+
+/* Focus visibility for keyboard users */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.link-secondary:focus-visible,
+.card a:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(178, 74, 28, .45);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-@media (min-width: 768px) {
-  .colhidden {
-    display: none;
-  }
+/* --------------------------------------------------------------------------
+   3. Clean the sketchy theme's blobby radii down to a calm system
+   -------------------------------------------------------------------------- */
+.btn, .btn-group-lg > .btn, .btn-lg, .btn-group-sm > .btn, .btn-sm { border-radius: var(--gf-pill); }
+.btn-group { border-radius: var(--gf-pill); }
+.form-control, .input-group-text, input, .form-select, select, textarea { border-radius: var(--gf-r); }
+.form-select { border-radius: var(--gf-r) var(--gf-r) var(--gf-r) var(--gf-r) !important; }
+.card { border-radius: var(--gf-r-lg); border-width: 1px; }
+.card-header { border-radius: var(--gf-r-lg) var(--gf-r-lg) 0 0 !important; }
+.alert { border-radius: var(--gf-r); border-width: 1px; }
+.breadcrumb { border-radius: var(--gf-r); border-width: 1px; }
+.pagination .page-link { border-radius: var(--gf-pill); }
+.nav-pills .nav-link, .nav-tabs .nav-link { border-radius: var(--gf-pill); }
+.list-group { border-radius: var(--gf-r-lg); border-width: 1px; background-color: transparent; }
+.list-group-item { border-radius: 0; border-width: 1px; }
+.dropdown-menu { border-radius: var(--gf-r); border-width: 1px; }
+.badge { border-radius: var(--gf-pill); }
+.progress { border-radius: var(--gf-pill); border-width: 1px; }
+.toast { border-radius: var(--gf-r-lg); border-width: 1px; }
+.modal-content { border-radius: var(--gf-r-lg); }
+.img-thumbnail { border-radius: var(--gf-r); }
+.navbar { border-radius: 0; border-width: 0; }
+.navbar.fixed-top { border-width: 0 0 1px; }
+pre { border-radius: var(--gf-r); }
+.table-bordered { border-radius: var(--gf-r); }
+
+/* --------------------------------------------------------------------------
+   4. Layout helpers
+   -------------------------------------------------------------------------- */
+main { display: block; }
+
+.section { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+.section--tight { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.section--cream2 { background: var(--gf-cream-2); }
+.section--espresso { background: var(--gf-espresso); color: #F3ECE0; }
+.section--espresso h2, .section--espresso h3 { color: #F6EFE4; }
+
+.container { max-width: 1140px; }
+
+/* Eyebrow — the small label above a section title */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gf-paprika);
+  margin-bottom: .9rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gf-paprika);
+  flex: 0 0 auto;
+}
+.section--espresso .eyebrow { color: var(--gf-olive); }
+.section--espresso .eyebrow::before { background: var(--gf-olive); }
+
+.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+.section-lede {
+  color: var(--gf-ink-2);
+  font-size: 1.05rem;
+  max-width: 62ch;
+}
+.section--espresso .section-lede { color: rgba(243, 236, 224, .82); }
+
+.text-balance { text-wrap: balance; }
+
+/* --------------------------------------------------------------------------
+   5. Buttons
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--gf-paprika);
+  --bs-btn-border-color: var(--gf-paprika);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--gf-paprika-deep);
+  --bs-btn-hover-border-color: var(--gf-paprika-deep);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--gf-paprika-deep);
+  --bs-btn-active-border-color: var(--gf-paprika-deep);
+  --bs-btn-focus-shadow-rgb: 178, 74, 28;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--gf-ink-3);
+  --bs-btn-disabled-border-color: var(--gf-ink-3);
+  font-weight: 600;
+  box-shadow: var(--gf-shadow-sm);
 }
 
+.btn-outline-primary {
+  --bs-btn-color: var(--gf-paprika);
+  --bs-btn-border-color: var(--gf-paprika);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--gf-paprika);
+  --bs-btn-hover-border-color: var(--gf-paprika);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--gf-paprika);
+  --bs-btn-disabled-color: var(--gf-paprika);
+  --bs-btn-disabled-border-color: var(--gf-ink-3);
+  font-weight: 600;
+}
+
+/* Ink outline button — the quieter, always-available secondary action */
+.btn-outline-ink {
+  --bs-btn-color: var(--gf-ink);
+  --bs-btn-border-color: var(--gf-line);
+  --bs-btn-hover-color: var(--gf-ink);
+  --bs-btn-hover-bg: var(--gf-cream-2);
+  --bs-btn-hover-border-color: var(--gf-ink-3);
+  --bs-btn-active-color: var(--gf-ink);
+  --bs-btn-active-bg: var(--gf-cream-2);
+  --bs-btn-disabled-color: var(--gf-ink-3);
+  --bs-btn-disabled-border-color: var(--gf-line);
+  font-weight: 600;
+  background: #fff;
+}
+
+.btn-lg { font-size: 1.02rem; padding: .7rem 1.7rem; }
+.btn-xl { font-size: 1.08rem; padding: .85rem 2.1rem; }
+
+/* On dark backgrounds */
+.btn-light {
+  --bs-btn-color: var(--gf-ink);
+  --bs-btn-bg: #FBF7F0;
+  --bs-btn-border-color: #FBF7F0;
+  --bs-btn-hover-color: var(--gf-ink);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: var(--gf-ink);
+  --bs-btn-active-bg: #fff;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   6. Navbar
+   -------------------------------------------------------------------------- */
+.navbar {
+  --bs-navbar-color: var(--gf-ink);
+  --bs-navbar-hover-color: var(--gf-paprika);
+  --bs-navbar-active-color: var(--gf-paprika);
+  --bs-navbar-disabled-color: var(--gf-ink-3);
+  background-color: rgba(251, 247, 240, .86) !important;
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--gf-line);
+  transition: box-shadow .2s ease, background-color .2s ease, padding .2s ease;
+}
+.navbar.scrolled {
+  background-color: rgba(251, 247, 240, .96) !important;
+  box-shadow: var(--gf-shadow-sm);
+}
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--gf-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -.01em;
+  color: var(--gf-ink);
+}
+.navbar-brand img { width: 38px; height: 38px; object-fit: contain; }
+.navbar-brand:hover { color: var(--gf-paprika); }
+.nav-link {
+  font-weight: 600;
+  font-size: .98rem;
+  color: var(--gf-ink-2) !important;
+  border-radius: var(--gf-pill);
+  padding: .4rem .9rem !important;
+  transition: color .15s ease, background-color .15s ease;
+}
+.nav-link:hover { color: var(--gf-paprika) !important; background: var(--gf-paprika-soft); }
+.navbar .nav-link.active,
+.navbar .nav-link[aria-current="page"] {
+  color: var(--gf-paprika) !important;
+}
+.navbar-toggler {
+  border: 1px solid var(--gf-line);
+  border-radius: var(--gf-r-sm);
+  padding: .3rem .5rem;
+  color: var(--gf-ink);
+}
+.navbar-toggler:focus-visible { outline: 3px solid rgba(178, 74, 28, .45); outline-offset: 2px; }
+.navbar-toggler-icon { filter: none; }
+
+.nav-underline-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gf-paprika);
+  transition: width .2s ease, left .2s ease;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #FBF7F0;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.06);
+  will-change: transform;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(24, 16, 11, .93) 0%, rgba(24, 16, 11, .72) 42%, rgba(24, 16, 11, .28) 78%),
+    linear-gradient(0deg, rgba(24, 16, 11, .82), rgba(24, 16, 11, 0) 55%);
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(440px, 78vh, 640px);
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+.hero h1 {
+  color: #FBF7F0;
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  max-width: 16ch;
+}
+.hero .section-lede { color: rgba(251, 247, 240, .86); max-width: 52ch; font-size: 1.12rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+
+.hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding: 1rem 0 0;
+  margin-top: 2.4rem;
+  border-top: 1px solid rgba(251, 247, 240, .28);
+  font-size: .92rem;
+  color: rgba(251, 247, 240, .8);
+}
+.hero-strip .hs-item { display: inline-flex; align-items: center; gap: .5rem; }
+.hero-strip svg { width: 18px; height: 18px; color: var(--gf-olive); flex: 0 0 auto; }
+
+/* --------------------------------------------------------------------------
+   8. Cards / features / steps
+   -------------------------------------------------------------------------- */
+.card {
+  background: #fff;
+  border-color: var(--gf-line);
+  box-shadow: var(--gf-shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--gf-shadow); border-color: var(--gf-cream-3); }
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--gf-paprika-soft);
+  color: var(--gf-paprika);
+  margin-bottom: 1rem;
+}
+.feature-icon svg { width: 26px; height: 26px; }
+.section--espresso .feature-icon { background: rgba(184, 169, 48, .18); color: var(--gf-olive); }
+
+/* --------------------------------------------------------------------------
+   9. Favourites / menu widgets
+   -------------------------------------------------------------------------- */
+.menu-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.menu-head .section-title { margin-bottom: .35rem; }
+.menu-head .section-lede { margin: 0; }
+
+.reflow-product-list .card { border-radius: var(--gf-r-lg); }
+.reflow-product-list .card-img-top,
+.reflow-product-list img { border-radius: var(--gf-r-lg) var(--gf-r-lg) 0 0 !important; }
+.reflow-product-list .card-title { font-family: var(--gf-display); font-weight: 600; font-size: 1.08rem; }
+
+/* The "hover an image" hint was a workaround for a missing UX — drop it */
+.alertForInventory { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   10. Contact / info blocks
+   -------------------------------------------------------------------------- */
+.contact-card {
+  background: #fff;
+  border: 1px solid var(--gf-line);
+  border-radius: var(--gf-r-lg);
+  box-shadow: var(--gf-shadow-sm);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  height: 100%;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--gf-cream-3);
+  color: var(--gf-ink);
+  text-decoration: none;
+}
+.contact-item:last-child { border-bottom: 0; }
+.contact-item:hover { color: var(--gf-paprika); }
+.contact-item .bs-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--gf-paprika-soft);
+  color: var(--gf-paprika);
+}
+.contact-item .bs-icon svg { width: 20px; height: 20px; }
+.contact-item small { display: block; color: var(--gf-ink-3); font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.contact-item:hover .bs-icon { background: var(--gf-paprika); color: #fff; }
+
+.form-label { font-weight: 600; color: var(--gf-ink); margin-bottom: .4rem; }
+.form-control, .form-select {
+  background-color: #fff;
+  border-color: var(--gf-line);
+  color: var(--gf-ink);
+}
+.form-control::placeholder { color: var(--gf-ink-3); opacity: 1; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--gf-paprika);
+  box-shadow: 0 0 0 .25rem rgba(178, 74, 28, .16);
+  color: var(--gf-ink);
+}
+.contact-note {
+  font-size: .9rem;
+  color: var(--gf-ink-2);
+  background: var(--gf-cream-2);
+  border: 1px dashed var(--gf-line);
+  border-radius: var(--gf-r);
+  padding: .85rem 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--gf-espresso);
+  color: rgba(243, 236, 224, .82);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 1.5rem;
+}
+.site-footer h2, .site-footer h3, .site-footer h4 { color: #F6EFE4; }
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--gf-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #F6EFE4;
+  text-decoration: none;
+}
+.footer-brand img { width: 34px; height: 34px; object-fit: contain; }
+.footer-link {
+  color: rgba(243, 236, 224, .82);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .15s ease;
+}
+.footer-link:hover { color: var(--gf-olive); }
+
+/* Distinct colour + underline so a footer credit is obvious as clickable */
+.footer-credit {
+  color: var(--gf-olive);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.footer-credit:hover {
+  color: #E8DC6B;
+}
+
+/* "Designed by" leads with the primary brand colour, not the link colour */
+.footer-credit-label {
+  color: var(--gf-paprika);
+  font-weight: 600;
+}
+
+/* The clickable "Gaga Tech" part keeps the link treatment */
+.footer-credit-target {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(184, 169, 48, .5);
+  transition: text-decoration-color .15s ease;
+}
+.footer-credit:hover .footer-credit-target {
+  text-decoration-color: #E8DC6B;
+}
+.footer-divider { border-color: rgba(243, 236, 224, .16); }
+.footer-bottom {
+  border-top: 1px solid rgba(243, 236, 224, .16);
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+  font-size: .88rem;
+  color: rgba(243, 236, 224, .68);
+}
+
+/* Social buttons */
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(243, 236, 224, .28);
+  color: rgba(243, 236, 224, .9);
+  background: transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+}
+.social-btn:hover { background: rgba(243, 236, 224, .12); color: #fff; border-color: rgba(243, 236, 224, .5); transform: translateY(-2px); }
+.social-btn svg { width: 20px; height: 20px; }
+
+/* --------------------------------------------------------------------------
+   12. Misc
+   -------------------------------------------------------------------------- */
+.divider-dot { color: var(--gf-ink-3); }
+.lead { color: var(--gf-ink-2); }
+.badge { font-weight: 700; }
+
+/* Reveal on scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-media { transform: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card:hover, .social-btn:hover { transform: none; }
+}
+
+/* Small screens: keep the parallax hero simple and the nav comfortable */
+@media (max-width: 767.98px) {
+  .hero-inner { min-height: clamp(400px, 72vh, 520px); }
+  .hero-media { transform: none !important; }
+}
+
+/* Icon squares used by the contact block (replaces the old helper stylesheet) */
+.bs-icon, .bs-icon-md {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Legacy helper kept for the original classes */
+.pSubHead { text-shadow: 0 1px 2px rgba(34, 28, 23, .12); }
+.colhidden { display: none !important; }
