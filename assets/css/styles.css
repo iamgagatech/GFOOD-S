@@ -507,6 +507,21 @@ main { display: block; }
   transition: color .15s ease;
 }
 .footer-link:hover { color: var(--gf-olive); }
+
+/* Distinct colour + underline so a footer credit is obvious as clickable */
+.footer-credit {
+  color: var(--gf-olive);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(184, 169, 48, .5);
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.footer-credit:hover {
+  color: #E8DC6B;
+  text-decoration-color: #E8DC6B;
+}
 .footer-divider { border-color: rgba(243, 236, 224, .16); }
 .footer-bottom {
   border-top: 1px solid rgba(243, 236, 224, .16);
